@@ -33,7 +33,7 @@ export interface Project {
   updated_at?: string;
 }
 
-export type SkillCategory = 'technical' | 'ai_tools';
+export type SkillCategory = 'design' | 'tech';
 
 export interface Skill {
   id: string;

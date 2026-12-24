@@ -1,5 +1,5 @@
 import { useId, type SVGProps } from 'react';
-import { Bot, Code2 } from 'lucide-react';
+import { Code2, Palette } from 'lucide-react';
 import type { SkillCategory } from '@/types/portfolio';
 
 interface BrandIconProps extends SVGProps<SVGSVGElement> {
@@ -389,8 +389,8 @@ export function TechBrandIcon({
   if (n.includes('antigravity')) return <AntigravityLogo className={className} />;
   if (n.includes('codex')) return <CodexLogo className={className} />;
 
-  return category === 'ai_tools' ? (
-    <Bot className={`${className} text-primary dark:text-skyaccent`} strokeWidth={1.7} />
+  return category === 'design' ? (
+    <Palette className={`${className} text-primary dark:text-skyaccent`} strokeWidth={1.7} />
   ) : (
     <Code2 className={`${className} text-primary dark:text-skyaccent`} strokeWidth={1.7} />
   );

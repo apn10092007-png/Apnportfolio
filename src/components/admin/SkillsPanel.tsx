@@ -15,8 +15,8 @@ const inputCls =
 
 export function SkillsPanel({ skills, onChange }: SkillsPanelProps) {
   const [name, setName] = useState('');
-  const [category, setCategory] = useState<SkillCategory>('technical');
-  const [showInMarquee, setShowInMarquee] = useState(true);
+  const [category, setCategory] = useState<SkillCategory>('design');
+  const [showInMarquee, setShowInMarquee] = useState(false);
   const [editingId, setEditingId] = useState<string | null>(null);
   const [saving, setSaving] = useState(false);
   const [deleteTarget, setDeleteTarget] = useState<Skill | null>(null);
@@ -24,8 +24,8 @@ export function SkillsPanel({ skills, onChange }: SkillsPanelProps) {
 
   const resetForm = () => {
     setName('');
-    setCategory('technical');
-    setShowInMarquee(true);
+    setCategory('design');
+    setShowInMarquee(false);
     setEditingId(null);
   };
 
@@ -175,7 +175,7 @@ export function SkillsPanel({ skills, onChange }: SkillsPanelProps) {
       <div>
         <h2 className="text-2xl font-bold text-foreground">Skills &amp; Marquee</h2>
         <p className="text-sm text-muted-foreground">
-          Manage your Technical Skills, AI Tools, and which items scroll in the homepage marquee.
+          Manage your Design Skills, Tech Skills, and which items scroll in the homepage marquee.
         </p>
       </div>
 
@@ -201,8 +201,8 @@ export function SkillsPanel({ skills, onChange }: SkillsPanelProps) {
             onChange={(e) => setCategory(e.target.value as SkillCategory)}
             className={inputCls}
           >
-            <option value="technical">Technical Skills</option>
-            <option value="ai_tools">AI Tools</option>
+            <option value="design">Design Skills</option>
+            <option value="tech">Tech Skills</option>
           </select>
         </div>
         <div className="flex items-center gap-2">
@@ -236,8 +236,8 @@ export function SkillsPanel({ skills, onChange }: SkillsPanelProps) {
       </form>
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
-        {renderGroup('Technical Skills', 'technical')}
-        {renderGroup('AI Tools & Assisted Development', 'ai_tools')}
+        {renderGroup('Design Skills', 'design')}
+        {renderGroup('Tech Skills', 'tech')}
       </div>
 
       <ConfirmDialog
