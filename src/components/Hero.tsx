@@ -2,11 +2,11 @@ import { useMemo } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail } from 'lucide-react';
-import type { Profile } from '@/types/portfolio';
+import { HERO_CONTENT } from '@/data/staticContent';
 import { HeroPortraitPlaceholder } from './PlaceholderMedia';
 
 interface HeroProps {
-  profile: Profile;
+  heroImageUrl: string | null;
 }
 
 interface ParticleConfig {
@@ -29,7 +29,7 @@ function createSeededRandom(seed: number) {
   };
 }
 
-export function Hero({ profile }: HeroProps) {
+export function Hero({ heroImageUrl }: HeroProps) {
   const navigate = useNavigate();
 
   const particles = useMemo<ParticleConfig[]>(() => {
@@ -125,7 +125,7 @@ export function Hero({ profile }: HeroProps) {
             transition={{ duration: 0.8, ease: 'easeOut' }}
             className="w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-foreground select-none break-words"
           >
-            {profile.hero_line_1 || 'FULL STACK'}
+            {HERO_CONTENT.heroLine1}
           </motion.h1>
 
           <motion.span
@@ -135,7 +135,7 @@ export function Hero({ profile }: HeroProps) {
             transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
             className="block w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-primary select-none break-words"
           >
-            {profile.hero_line_2 || 'DEVELOPER'}
+            {HERO_CONTENT.heroLine2}
           </motion.span>
 
           {/* Centered portrait overlapping the headline */}
@@ -151,17 +151,17 @@ export function Hero({ profile }: HeroProps) {
             }}
             className="relative mt-6 md:mt-0 md:absolute md:top-[clamp(48px,7vw,105px)] z-30 h-[230px] w-[200px] sm:h-[260px] sm:w-[225px] md:h-[clamp(260px,24vw,340px)] md:w-[clamp(220px,21vw,295px)] will-change-transform"
           >
-            {profile.hero_image_url ? (
+            {heroImageUrl ? (
               <div className="relative h-full w-full overflow-hidden rounded-[32px] border border-border bg-card shadow-lg">
                 <img
-                  src={profile.hero_image_url}
-                  alt={profile.name}
+                  src={heroImageUrl}
+                  alt={HERO_CONTENT.name}
                   className="h-full w-full object-cover object-top"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/60 to-transparent" />
               </div>
             ) : (
-              <HeroPortraitPlaceholder name={profile.name} />
+              <HeroPortraitPlaceholder name={HERO_CONTENT.name} />
             )}
           </motion.div>
         </div>
@@ -183,7 +183,7 @@ export function Hero({ profile }: HeroProps) {
               transition={{ duration: 0.55, delay: 0.32, ease: 'easeOut' }}
               className="text-base md:text-lg font-bold text-foreground"
             >
-              {profile.role}
+              {HERO_CONTENT.role}
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 14 }}
@@ -191,7 +191,7 @@ export function Hero({ profile }: HeroProps) {
               transition={{ duration: 0.55, delay: 0.42, ease: 'easeOut' }}
               className="mt-2 text-sm md:text-base leading-relaxed text-foreground/70"
             >
-              {profile.introduction}
+              {HERO_CONTENT.introduction}
             </motion.p>
             <motion.p
               initial={{ opacity: 0, y: 12 }}
@@ -199,38 +199,38 @@ export function Hero({ profile }: HeroProps) {
               transition={{ duration: 0.5, delay: 0.52, ease: 'easeOut' }}
               className="mt-2 text-base md:text-lg font-bold text-primary"
             >
-              {profile.name}
+              {HERO_CONTENT.name}
             </motion.p>
           </div>
 
           <div className="flex w-full sm:w-auto flex-col sm:flex-row flex-wrap items-stretch sm:items-center justify-center md:justify-end gap-3 shrink-0">
-            {profile.primary_cta_link.startsWith('/') &&
-            !profile.primary_cta_link.startsWith('/#') ? (
+            {HERO_CONTENT.primaryCtaLink.startsWith('/') &&
+            !HERO_CONTENT.primaryCtaLink.startsWith('/#') ? (
               <Link
-                to={profile.primary_cta_link}
+                to={HERO_CONTENT.primaryCtaLink}
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-[6px] md:gap-2 rounded-full bg-primary px-[18px] py-[12px] md:px-8 md:py-3 text-sm md:text-base font-medium text-primary-foreground transition-all duration-200 hover:scale-105 hover:bg-primary-hover hover:shadow-lg active:scale-[0.98]"
               >
-                {profile.primary_cta_label || 'View My Work'}
+                {HERO_CONTENT.primaryCtaLabel}
                 <ArrowUpRight className="h-[18px] w-[18px]" />
               </Link>
             ) : (
               <button
                 type="button"
-                onClick={() => handleCta(profile.primary_cta_link)}
+                onClick={() => handleCta(HERO_CONTENT.primaryCtaLink)}
                 className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-[6px] md:gap-2 rounded-full bg-primary px-[18px] py-[12px] md:px-8 md:py-3 text-sm md:text-base font-medium text-primary-foreground transition-all duration-200 hover:scale-105 hover:bg-primary-hover hover:shadow-lg active:scale-[0.98]"
               >
-                {profile.primary_cta_label || 'View My Work'}
+                {HERO_CONTENT.primaryCtaLabel}
                 <ArrowUpRight className="h-[18px] w-[18px]" />
               </button>
             )}
 
             <button
               type="button"
-              onClick={() => handleCta(profile.secondary_cta_link || '/#contact')}
+              onClick={() => handleCta(HERO_CONTENT.secondaryCtaLink)}
               className="w-full sm:w-auto min-h-[44px] inline-flex items-center justify-center gap-2 rounded-full border border-border bg-card px-[18px] py-[12px] md:px-7 md:py-3 text-sm md:text-base font-medium text-foreground transition-all duration-200 hover:border-primary hover:text-primary"
             >
               <Mail className="h-4 w-4" />
-              {profile.secondary_cta_label || 'Contact Me'}
+              {HERO_CONTENT.secondaryCtaLabel}
             </button>
           </div>
         </motion.div>

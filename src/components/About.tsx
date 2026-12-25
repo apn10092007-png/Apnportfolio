@@ -1,11 +1,11 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Code2, GraduationCap, Layers, Sparkles } from 'lucide-react';
+import { ABOUT_CONTENT } from '@/data/staticContent';
 import { EASE_OUT, VIEWPORT_ONCE, VIEWPORT_REPLAY } from '@/lib/motion';
-import type { Profile } from '@/types/portfolio';
 
 interface AboutProps {
-  profile: Profile;
+  aboutImageUrl: string | null;
   publishedProjectsCount: number;
   publishedServicesCount: number;
 }
@@ -43,7 +43,7 @@ function AnimatedCount({ target, inView }: { target: number; inView: boolean }) 
 }
 
 export function About({
-  profile,
+  aboutImageUrl,
   publishedProjectsCount,
   publishedServicesCount,
 }: AboutProps) {
@@ -56,8 +56,8 @@ export function About({
       label: 'Deployed Web Applications',
     },
     {
-      text: '3rd Year',
-      label: 'B.Tech IT',
+      text: ABOUT_CONTENT.yearLabel,
+      label: ABOUT_CONTENT.degreeLabel,
     },
     {
       count: publishedServicesCount,
@@ -98,7 +98,7 @@ export function About({
               transition={{ duration: 0.6, delay: 0.08, ease: 'easeOut' }}
               className="text-3xl md:text-5xl font-bold text-primary mb-3 md:mb-4"
             >
-              {profile.about_heading || "Hi, I'm Aathipriyan"}
+              {ABOUT_CONTENT.heading}
             </motion.h2>
 
             <motion.p
@@ -108,7 +108,7 @@ export function About({
               transition={{ duration: 0.55, delay: 0.18, ease: 'easeOut' }}
               className="text-base md:text-lg leading-relaxed tracking-wide text-foreground/70 max-w-2xl"
             >
-              {profile.about_text}
+              {ABOUT_CONTENT.text}
             </motion.p>
           </div>
 
@@ -156,11 +156,11 @@ export function About({
               className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-skyaccent/10 blur-3xl will-change-transform"
             />
 
-            {profile.about_image_url ? (
+            {aboutImageUrl ? (
               <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border">
                 <img
-                  src={profile.about_image_url}
-                  alt={profile.name}
+                  src={aboutImageUrl}
+                  alt={ABOUT_CONTENT.name}
                   className="h-full w-full object-cover"
                 />
               </div>
@@ -180,16 +180,23 @@ export function About({
                   <span className="text-primary dark:text-skyaccent">const</span> developer = {'{'}
                 </p>
                 <p className="pl-4 text-foreground/90">
-                  name: <span className="text-primary dark:text-skyaccent">"{profile.name}"</span>,
+                  name: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.name}"</span>,
                 </p>
                 <p className="pl-4 text-foreground/90">
-                  degree: <span className="text-primary dark:text-skyaccent">"B.Tech IT"</span>,
+                  degree: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.degreeLabel}"</span>,
                 </p>
                 <p className="pl-4 text-foreground/90">
-                  focus: <span className="text-primary dark:text-skyaccent">"Full Stack Web"</span>,
+                  focus: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.focusLabel}"</span>,
                 </p>
                 <p className="pl-4 text-foreground/90">
-                  stack: [<span className="text-primary dark:text-skyaccent">"React"</span>, <span className="text-primary dark:text-skyaccent">"Next.js"</span>, <span className="text-primary dark:text-skyaccent">"Supabase"</span>]
+                  stack: [
+                  {ABOUT_CONTENT.stack.map((tech, idx) => (
+                    <span key={tech}>
+                      <span className="text-primary dark:text-skyaccent">"{tech}"</span>
+                      {idx < ABOUT_CONTENT.stack.length - 1 ? ', ' : ''}
+                    </span>
+                  ))}
+                  ]
                 </p>
                 <p className="text-muted-foreground">{'};'}</p>
               </motion.div>

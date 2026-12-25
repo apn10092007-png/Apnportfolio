@@ -50,7 +50,7 @@ type AdminTab =
 
 const TABS: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'hero', label: 'Hero & About', icon: UserCheck },
+  { id: 'hero', label: 'Profile Images', icon: UserCheck },
   { id: 'projects', label: 'Projects', icon: FolderKanban },
   { id: 'skills', label: 'Skills', icon: Cpu },
   { id: 'services', label: 'Services', icon: Briefcase },

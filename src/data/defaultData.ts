@@ -8,25 +8,24 @@ import type {
   SiteSettings,
   Skill,
 } from '@/types/portfolio';
+import { ABOUT_CONTENT, HERO_CONTENT } from './staticContent';
 
 export const DEFAULT_PROFILE: Profile = {
   id: 1,
-  name: 'Aathipriyan R.',
-  role: 'Full Stack Developer | Freelance Web Developer',
-  hero_line_1: 'FULL STACK',
-  hero_line_2: 'DEVELOPER',
-  introduction:
-    'I am a 3rd-year B.Tech Information Technology student passionate about building modern, responsive and user-friendly web applications. I enjoy turning ideas into functional digital experiences through frontend and full-stack development.',
+  name: HERO_CONTENT.name,
+  role: HERO_CONTENT.role,
+  hero_line_1: HERO_CONTENT.heroLine1,
+  hero_line_2: HERO_CONTENT.heroLine2,
+  introduction: HERO_CONTENT.introduction,
   hero_image_url: null,
-  about_heading: "Hi, I'm Aathipriyan",
-  about_text:
-    "I'm Aathipriyan R., a 3rd-year B.Tech Information Technology student at S.A. Engineering College. I focus on building responsive web applications and creating clean, user-friendly digital experiences.",
+  about_heading: ABOUT_CONTENT.heading,
+  about_text: ABOUT_CONTENT.text,
   about_image_url: null,
   email: 'aathipriyan2007@gmail.com',
-  primary_cta_label: 'View My Work',
-  primary_cta_link: '/work',
-  secondary_cta_label: 'Contact Me',
-  secondary_cta_link: '/#contact',
+  primary_cta_label: HERO_CONTENT.primaryCtaLabel,
+  primary_cta_link: HERO_CONTENT.primaryCtaLink,
+  secondary_cta_label: HERO_CONTENT.secondaryCtaLabel,
+  secondary_cta_link: HERO_CONTENT.secondaryCtaLink,
 };
 
 export const DEFAULT_PROJECTS: Project[] = [

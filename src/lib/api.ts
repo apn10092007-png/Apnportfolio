@@ -28,7 +28,11 @@ export async function fetchPublicPortfolioData(): Promise<PortfolioData> {
   try {
     const [profileRes, projectsRes, skillsRes, servicesRes, eduRes, expRes, settingsRes] =
       await Promise.all([
-        supabase.from('profile').select('*').eq('id', 1).maybeSingle(),
+        supabase
+          .from('profile')
+          .select('id, hero_image_url, about_image_url')
+          .eq('id', 1)
+          .maybeSingle(),
         supabase
           .from('projects')
           .select('*')
@@ -58,8 +62,17 @@ export async function fetchPublicPortfolioData(): Promise<PortfolioData> {
         supabase.from('site_settings').select('*').eq('id', 1).maybeSingle(),
       ]);
 
+    const profileImages = profileRes.data as
+      | Pick<Profile, 'id' | 'hero_image_url' | 'about_image_url'>
+      | null;
+
     return {
-      profile: (profileRes.data as Profile | null) ?? DEFAULT_PROFILE,
+      // Hero and About text stay strictly frontend-controlled; Supabase supplies image URLs only.
+      profile: {
+        ...DEFAULT_PROFILE,
+        hero_image_url: profileImages?.hero_image_url ?? null,
+        about_image_url: profileImages?.about_image_url ?? null,
+      },
       projects:
         !projectsRes.error && projectsRes.data ? (projectsRes.data as Project[]) : DEFAULT_PROJECTS,
       skills: !skillsRes.error && skillsRes.data ? (skillsRes.data as Skill[]) : DEFAULT_SKILLS,
@@ -171,7 +184,11 @@ export async function adminFetchAll(): Promise<{
   const client = requireSupabase();
   const [profileRes, projectsRes, skillsRes, servicesRes, eduRes, expRes, settingsRes] =
     await Promise.all([
-      client.from('profile').select('*').eq('id', 1).maybeSingle(),
+      client
+        .from('profile')
+        .select('id, hero_image_url, about_image_url')
+        .eq('id', 1)
+        .maybeSingle(),
       client
         .from('projects')
         .select('*')
@@ -198,8 +215,18 @@ export async function adminFetchAll(): Promise<{
     throw new Error(errors[0]!.message);
   }
 
+  const profileImages = profileRes.data as
+    | Pick<Profile, 'id' | 'hero_image_url' | 'about_image_url'>
+    | null;
+
   return {
-    profile: (profileRes.data as Profile | null) ?? null,
+    profile: profileImages
+      ? {
+          ...DEFAULT_PROFILE,
+          hero_image_url: profileImages.hero_image_url ?? null,
+          about_image_url: profileImages.about_image_url ?? null,
+        }
+      : null,
     projects: (projectsRes.data as Project[]) ?? [],
     skills: (skillsRes.data as Skill[]) ?? [],
     services: (servicesRes.data as Service[]) ?? [],
@@ -209,15 +236,50 @@ export async function adminFetchAll(): Promise<{
   };
 }
 
-export async function adminUpsertProfile(payload: Omit<Profile, 'updated_at'>): Promise<Profile> {
+export interface ProfileImagePayload {
+  hero_image_url: string | null;
+  about_image_url: string | null;
+}
+
+/**
+ * Updates only the Hero portrait and optional About visual URLs in Supabase.
+ * Hero and About text remain frontend-controlled in src/data/staticContent.ts.
+ */
+export async function adminUpdateProfileImages(
+  payload: ProfileImagePayload
+): Promise<Pick<Profile, 'id' | 'hero_image_url' | 'about_image_url'>> {
   const client = requireSupabase();
-  const { data, error } = await client
+
+  // Update image columns only when row id=1 already exists (never overwrites text columns).
+  const { data: updated, error: updateError } = await client
     .from('profile')
-    .upsert({ ...payload, id: 1 }, { onConflict: 'id' })
-    .select()
+    .update({
+      hero_image_url: payload.hero_image_url,
+      about_image_url: payload.about_image_url,
+    })
+    .eq('id', 1)
+    .select('id, hero_image_url, about_image_url')
+    .maybeSingle();
+
+  if (updateError) throw new Error(updateError.message);
+  if (updated) {
+    return updated as Pick<Profile, 'id' | 'hero_image_url' | 'about_image_url'>;
+  }
+
+  // First-time insert fallback if row id=1 does not exist yet (satisfies NOT NULL schema columns).
+  const { data: inserted, error: insertError } = await client
+    .from('profile')
+    .insert({
+      ...DEFAULT_PROFILE,
+      id: 1,
+      hero_image_url: payload.hero_image_url,
+      about_image_url: payload.about_image_url,
+    })
+    .select('id, hero_image_url, about_image_url')
     .single();
-  if (error) throw new Error(error.message);
-  return data as Profile;
+
+  if (insertError) throw new Error(insertError.message);
+  return inserted as Pick<Profile, 'id' | 'hero_image_url' | 'about_image_url'>;
 }
 
 export async function adminUpsertSettings(
