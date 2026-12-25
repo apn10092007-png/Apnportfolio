@@ -32,26 +32,48 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
     const syncAdminStatus = async (nextSession: Session | null) => {
       if (!mounted) return;
-      if (nextSession?.user) {
-        const result = await checkIsAdminUser(nextSession.user.id, nextSession.user.email);
-        if (!mounted) return;
-        if (result.authorized) {
-          setSession(nextSession);
-          setIsAdmin(true);
+      try {
+        if (nextSession?.user) {
+          const result = await checkIsAdminUser(nextSession.user.id, nextSession.user.email);
+          if (!mounted) return;
+          if (result.authorized) {
+            setSession(nextSession);
+            setIsAdmin(true);
+          } else {
+            if (result.error) {
+              console.error('Admin session verification failed:', result.error);
+            }
+            setSession(null);
+            setIsAdmin(false);
+          }
         } else {
           setSession(null);
           setIsAdmin(false);
         }
-      } else {
-        setSession(null);
-        setIsAdmin(false);
+      } catch (err) {
+        console.error('Failed to verify admin session:', err);
+        if (mounted) {
+          setSession(null);
+          setIsAdmin(false);
+        }
+      } finally {
+        if (mounted) setLoading(false);
       }
-      if (mounted) setLoading(false);
     };
 
-    void supabase.auth.getSession().then(({ data }) => {
-      void syncAdminStatus(data.session);
-    });
+    void supabase.auth
+      .getSession()
+      .then(({ data }) => {
+        void syncAdminStatus(data.session);
+      })
+      .catch((err) => {
+        console.error('Failed to restore Supabase auth session:', err);
+        if (mounted) {
+          setSession(null);
+          setIsAdmin(false);
+          setLoading(false);
+        }
+      });
 
     const { data: subscription } = supabase.auth.onAuthStateChange((event, nextSession) => {
       // Avoid racing with signIn()'s explicit authorization check
@@ -107,6 +129,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       setSession(data.session);
       setIsAdmin(true);
       return { error: null };
+    } catch (err) {
+      setSession(null);
+      setIsAdmin(false);
+      return {
+        error: err instanceof Error ? err.message : 'Unable to sign in. Please try again.',
+      };
     } finally {
       isSigningInRef.current = false;
     }
