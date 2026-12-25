@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import useEmblaCarousel from 'embla-carousel-react';
 import { ArrowUpRight } from 'lucide-react';
-import { EASE_OUT, VIEWPORT_ONCE } from '@/lib/motion';
+import { EASE_OUT, VIEWPORT_CARD } from '@/lib/motion';
 import type { Project } from '@/types/portfolio';
 import { ProjectPlaceholder } from './PlaceholderMedia';
 import { HeadingReveal } from './TextReveal';
@@ -241,10 +241,10 @@ export function LatestWork({ projects }: LatestWorkProps) {
           {displayed.map((project, idx) => (
             <motion.article
               key={project.id}
-              initial={{ opacity: 0, y: 24 }}
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_ONCE}
-              transition={{ duration: 0.5, delay: (idx % 2) * 0.08, ease: EASE_OUT }}
+              viewport={VIEWPORT_CARD}
+              transition={{ duration: 0.55, delay: (idx % 2) * 0.08, ease: 'easeOut' }}
               className="group w-full flex flex-col overflow-hidden rounded-[18px] md:rounded-[28px] border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary hover:shadow-xl"
             >
               {/* Thumbnail */}
@@ -317,7 +317,7 @@ export function LatestWork({ projects }: LatestWorkProps) {
         <motion.div
           initial={{ opacity: 0, y: 14 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
+          viewport={VIEWPORT_CARD}
           transition={{ duration: 0.5, ease: EASE_OUT }}
           className="mt-6 w-full flex justify-center"
         >

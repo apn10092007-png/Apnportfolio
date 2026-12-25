@@ -163,14 +163,24 @@ export const DEFAULT_SERVICES: Service[] = [
 export const DEFAULT_EDUCATION: Education[] = [
   {
     id: 'edu-1',
-    institution: 'S.A. Engineering College',
-    degree: 'B.Tech',
-    field_of_study: 'Information Technology',
+    institution: 'Udemy | Vel Technologies',
+    degree: 'Full Stack Bootcamp & UI/UX Bootcamp',
+    field_of_study: '',
     start_year: null,
     end_year: null,
-    description:
-      'Currently pursuing 3rd year of B.Tech in Information Technology, focusing on web development and modern software engineering.',
+    description: '',
     display_order: 1,
+    published: true,
+  },
+  {
+    id: 'edu-2',
+    institution: 'S.A. Engineering College',
+    degree: 'B.Tech – Information Technology',
+    field_of_study: '',
+    start_year: null,
+    end_year: null,
+    description: 'Pre-Final Year Student.',
+    display_order: 2,
     published: true,
   },
 ];
@@ -179,12 +189,21 @@ export const DEFAULT_EXPERIENCE: Experience[] = [
   {
     id: 'exp-1',
     role: 'Freelance Web Developer',
-    organization: 'Client Projects',
-    description:
-      'Built and deployed web applications with admin dashboards for Pudugai Wellness Center and Blue Moon Builders.',
+    organization: '',
+    description: 'Building responsive web applications for real-world clients.',
     start_date: null,
     end_date: null,
     display_order: 1,
+    published: true,
+  },
+  {
+    id: 'exp-2',
+    role: 'Personal Projects',
+    organization: '',
+    description: 'Developing web applications like ShopSphere and SpendWise.',
+    start_date: null,
+    end_date: null,
+    display_order: 2,
     published: true,
   },
 ];

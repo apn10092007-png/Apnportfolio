@@ -78,15 +78,15 @@ export function TimelinePanel({
 
   const saveExp = async (e: FormEvent) => {
     e.preventDefault();
-    if (!expEdit || !expEdit.role.trim() || !expEdit.organization.trim()) {
-      toast.error('Role and organization are required.');
+    if (!expEdit || !expEdit.role.trim()) {
+      toast.error('Title is required.');
       return;
     }
     setSavingExp(true);
     try {
       const payload = {
         role: expEdit.role.trim(),
-        organization: expEdit.organization.trim(),
+        organization: '',
         description: expEdit.description.trim(),
         start_date: expEdit.start_date?.trim() || null,
         end_date: expEdit.end_date?.trim() || null,
@@ -181,18 +181,10 @@ export function TimelinePanel({
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <input
                 type="text"
-                placeholder="Role *"
+                placeholder="Title *"
                 value={expEdit.role}
                 onChange={(e) => setExpEdit({ ...expEdit, role: e.target.value })}
-                className={inputCls}
-                required
-              />
-              <input
-                type="text"
-                placeholder="Organization *"
-                value={expEdit.organization}
-                onChange={(e) => setExpEdit({ ...expEdit, organization: e.target.value })}
-                className={inputCls}
+                className={`${inputCls} sm:col-span-2`}
                 required
               />
               <input
@@ -245,8 +237,9 @@ export function TimelinePanel({
             >
               <div>
                 <p className="font-bold text-foreground">{item.role}</p>
-                <p className="text-sm text-primary">{item.organization}</p>
-                <p className="mt-1 text-xs text-muted-foreground">{item.description}</p>
+                {item.description && (
+                  <p className="mt-1 text-xs text-muted-foreground">{item.description}</p>
+                )}
               </div>
               <div className="flex gap-1.5 shrink-0">
                 <button

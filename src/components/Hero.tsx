@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail } from 'lucide-react';
@@ -26,6 +26,20 @@ function createSeededRandom(seed: number) {
 
 export function Hero() {
   const navigate = useNavigate();
+  const [enableDesktopFloat, setEnableDesktopFloat] = useState(false);
+
+  useEffect(() => {
+    const mqDesktop = window.matchMedia('(min-width: 768px)');
+    const mqReduced = window.matchMedia('(prefers-reduced-motion: reduce)');
+    const update = () => setEnableDesktopFloat(mqDesktop.matches && !mqReduced.matches);
+    update();
+    mqDesktop.addEventListener('change', update);
+    mqReduced.addEventListener('change', update);
+    return () => {
+      mqDesktop.removeEventListener('change', update);
+      mqReduced.removeEventListener('change', update);
+    };
+  }, []);
 
   const particles = useMemo<ParticleConfig[]>(() => {
     const rand = createSeededRandom(42);
@@ -64,7 +78,7 @@ export function Hero() {
   return (
     <section
       id="home"
-      className="relative overflow-x-clip pt-[108px] sm:pt-[124px] md:pt-[180px] pb-6 md:pb-[40px] px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 2xl:px-[220px]"
+      className="relative overflow-x-clip pt-[108px] sm:pt-[124px] md:pt-[152px] xl:pt-[164px] pb-6 md:pb-[40px] px-4 sm:px-8 md:px-12 lg:px-16 xl:px-24 2xl:px-[220px]"
     >
       {/* Subtle ambient background highlight */}
       <div className="pointer-events-none absolute left-1/2 top-28 -z-10 h-[320px] w-[320px] sm:h-[420px] sm:w-[420px] -translate-x-1/2 rounded-full bg-primary/10 blur-[130px]" />
@@ -118,7 +132,7 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-foreground select-none break-words"
+            className="relative z-10 w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-foreground select-none break-words"
           >
             {HERO_CONTENT.heroLine1}
           </motion.h1>
@@ -128,39 +142,55 @@ export function Hero() {
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
-            className="block w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-primary select-none break-words"
+            className="relative z-10 block w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-primary select-none break-words"
           >
             {HERO_CONTENT.heroLine2}
           </motion.span>
 
-          {/* Centered portrait overlapping the headline */}
+          {/* Centered portrait: mobile layout untouched; desktop/laptop scaled & tucked below headline baseline so all letters stay readable */}
           <motion.div
-            initial={{ opacity: 0, scale: 0.9, y: 40 }}
+            initial={{ opacity: 0, scale: 0.92, y: 32 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.8, delay: 0.1, ease: 'easeOut' }}
             whileHover={{
-              y: -8,
-              rotate: -2,
-              scale: 1.03,
-              transition: { duration: 0.6, ease: 'easeInOut' },
+              y: -6,
+              rotate: -1.5,
+              scale: 1.025,
+              transition: { duration: 0.45, ease: 'easeOut' },
             }}
-            className="relative mt-6 md:mt-0 md:absolute md:top-[clamp(48px,7vw,105px)] z-30 h-[230px] w-[200px] sm:h-[260px] sm:w-[225px] md:h-[clamp(260px,24vw,340px)] md:w-[clamp(220px,21vw,295px)] will-change-transform"
+            className="relative mt-6 md:mt-0 md:absolute md:top-[calc(100%-6px)] z-30 h-[230px] w-[200px] sm:h-[260px] sm:w-[225px] md:h-[clamp(236px,20vw,292px)] md:w-[clamp(200px,17.2vw,250px)] will-change-transform"
           >
-            <div className="relative h-full w-full overflow-hidden rounded-[32px] border border-border bg-card shadow-lg">
-              <img
-                src={HERO_CONTENT.profileImageUrl}
-                alt={HERO_CONTENT.name}
-                loading="eager"
-                decoding="async"
-                className="h-full w-full object-cover object-top"
+            <motion.div
+              animate={enableDesktopFloat ? { y: [0, -5, 0] } : { y: 0 }}
+              transition={
+                enableDesktopFloat
+                  ? { duration: 5.5, repeat: Infinity, ease: 'easeInOut' }
+                  : { duration: 0 }
+              }
+              className="relative h-full w-full will-change-transform"
+            >
+              {/* Restrained electric-blue offset accent frame (desktop/laptop only) */}
+              <div
+                aria-hidden="true"
+                className="hidden md:block pointer-events-none absolute inset-0 translate-x-2.5 translate-y-2.5 rounded-[32px] border border-primary/45 bg-primary/[0.04]"
               />
-              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/60 to-transparent" />
-            </div>
+
+              <div className="relative h-full w-full overflow-hidden rounded-[32px] border border-border md:border-primary/35 md:ring-1 md:ring-skyaccent/20 bg-card shadow-lg">
+                <img
+                  src={HERO_CONTENT.profileImageUrl}
+                  alt={HERO_CONTENT.name}
+                  loading="eager"
+                  decoding="async"
+                  className="h-full w-full object-cover object-top"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/60 to-transparent" />
+              </div>
+            </motion.div>
           </motion.div>
         </div>
 
-        {/* Spacer below overlapping portrait on md+ matching reference */}
-        <div className="h-8 md:h-[clamp(190px,18vw,250px)]" aria-hidden="true" />
+        {/* Spacer below centered portrait (mobile h-8 untouched; md+ clears portrait + offset frame cleanly) */}
+        <div className="h-8 md:h-[clamp(258px,21.8vw,320px)]" aria-hidden="true" />
 
         {/* Bottom hero bar — Bio left (staggered line reveals), CTAs right */}
         <motion.div

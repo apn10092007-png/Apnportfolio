@@ -1,6 +1,6 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Sparkles } from 'lucide-react';
-import { EASE_OUT, VIEWPORT_ONCE, VIEWPORT_REPLAY } from '@/lib/motion';
+import { EASE_OUT, VIEWPORT_CARD, VIEWPORT_REPLAY } from '@/lib/motion';
 import type { Project } from '@/types/portfolio';
 import { ProjectPlaceholder } from './PlaceholderMedia';
 import { HeadingReveal } from './TextReveal';
@@ -53,10 +53,10 @@ export function FeaturedProjects({ projects, ownerName }: FeaturedProjectsProps)
 
         {/* Reference-matched asymmetric showcase container */}
         <motion.div
-          initial={{ opacity: 0, y: 28 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.65, ease: EASE_OUT }}
+          viewport={VIEWPORT_CARD}
+          transition={{ duration: 0.7, ease: 'easeOut' }}
           className="relative w-full overflow-hidden rounded-[28px] sm:rounded-[40px] md:rounded-[48px] border border-border/70 bg-card/70 p-5 sm:p-6 md:p-10 shadow-sm"
         >
           <div
@@ -100,7 +100,7 @@ export function FeaturedProjects({ projects, ownerName }: FeaturedProjectsProps)
               <motion.div
                 initial={{ opacity: 0, y: 12 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
+                viewport={VIEWPORT_CARD}
                 transition={{ duration: 0.5, delay: 0.2, ease: EASE_OUT }}
                 className="w-full sm:w-auto"
               >
@@ -122,10 +122,10 @@ export function FeaturedProjects({ projects, ownerName }: FeaturedProjectsProps)
                 href={project.project_url}
                 target="_blank"
                 rel="noopener noreferrer"
-                initial={{ opacity: 0, y: 24 }}
+                initial={{ opacity: 0, y: 16 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.55, delay: 0.08, ease: EASE_OUT }}
+                viewport={VIEWPORT_CARD}
+                transition={{ duration: 0.45, delay: 0.08, ease: 'easeOut' }}
                 whileHover={{ y: -6, transition: { duration: 0.25, ease: 'easeOut' } }}
                 className="group relative block w-full max-w-[600px] overflow-hidden rounded-2xl md:rounded-3xl border border-border/70 bg-card min-h-[250px] sm:min-h-0 sm:aspect-[16/10] transition-all duration-300 hover:border-primary hover:shadow-xl will-change-transform"
               >

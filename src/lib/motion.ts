@@ -22,3 +22,15 @@ export const VIEWPORT_REPLAY = {
   amount: 'some',
   margin: '-24px 0px -24px 0px',
 } as const;
+
+/**
+ * Shared preset for scroll-triggered card reveals matching nishchitha.com:
+ * - once: false replays smoothly in both scroll directions without jumping.
+ * - amount: 'some' guarantees tall cards on small mobile screens never stay hidden.
+ * - margin adds a 32px hysteresis buffer to avoid flickering near the viewport edge.
+ */
+export const VIEWPORT_CARD = {
+  once: false,
+  amount: 'some',
+  margin: '-32px 0px -32px 0px',
+} as const;

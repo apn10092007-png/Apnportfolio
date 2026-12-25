@@ -6,7 +6,7 @@ import { Navbar } from '@/components/Navbar';
 import { Footer } from '@/components/Footer';
 import { ProjectPlaceholder } from '@/components/PlaceholderMedia';
 import { usePortfolio } from '@/context/PortfolioContext';
-import { EASE_OUT } from '@/lib/motion';
+import { VIEWPORT_CARD } from '@/lib/motion';
 import { HeadingReveal } from '@/components/TextReveal';
 
 export function Work() {
@@ -129,9 +129,10 @@ export function Work() {
                 <motion.article
                   key={project.id}
                   layout
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.45, delay: idx * 0.05, ease: EASE_OUT }}
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={VIEWPORT_CARD}
+                  transition={{ duration: 0.5, delay: (idx % 3) * 0.08, ease: 'easeOut' }}
                   whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
                   className="group flex flex-col overflow-hidden rounded-[22px] sm:rounded-[28px] border border-border bg-card transition-all duration-300 hover:border-primary-hover/70 hover:shadow-xl"
                 >

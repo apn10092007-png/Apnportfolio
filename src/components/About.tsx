@@ -2,7 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
 import { Code2, GraduationCap, Layers, Sparkles } from 'lucide-react';
 import { ABOUT_CONTENT } from '@/data/staticContent';
-import { EASE_OUT, VIEWPORT_ONCE, VIEWPORT_REPLAY } from '@/lib/motion';
+import { VIEWPORT_CARD, VIEWPORT_ONCE, VIEWPORT_REPLAY } from '@/lib/motion';
 
 interface AboutProps {
   publishedProjectsCount: number;
@@ -71,10 +71,10 @@ export function About({
       <div className="relative mx-auto grid max-w-7xl gap-10 lg:grid-cols-[1.05fr_0.95fr] lg:gap-14 items-center">
         {/* Left Bio + Factual Metrics matching reference */}
         <motion.div
-          initial={{ opacity: 0, y: 20 }}
+          initial={{ opacity: 0, y: 24 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
-          transition={{ duration: 0.6, ease: EASE_OUT }}
+          viewport={VIEWPORT_CARD}
+          transition={{ duration: 0.6, ease: 'easeOut' }}
           className="order-2 lg:order-1 flex flex-col justify-center gap-6 md:gap-8"
         >
           <div>
@@ -117,8 +117,8 @@ export function About({
                 key={metric.label}
                 initial={{ opacity: 0, x: -16 }}
                 whileInView={{ opacity: 1, x: 0 }}
-                viewport={VIEWPORT_ONCE}
-                transition={{ duration: 0.45, delay: idx * 0.08, ease: EASE_OUT }}
+                viewport={VIEWPORT_CARD}
+                transition={{ duration: 0.45, delay: idx * 0.08, ease: 'easeOut' }}
                 whileHover={{ y: -3, transition: { duration: 0.2 } }}
                 className="rounded-2xl border border-border/70 bg-card/70 px-4 py-4 backdrop-blur transition-colors hover:border-primary/50"
               >
@@ -141,7 +141,7 @@ export function About({
         <motion.div
           initial={{ opacity: 0, y: 18 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={VIEWPORT_ONCE}
+          viewport={VIEWPORT_CARD}
           transition={{ duration: 0.7, ease: 'easeOut' }}
           className="order-1 lg:order-2 relative"
         >
@@ -202,8 +202,8 @@ export function About({
                     key={item.label}
                     initial={{ opacity: 0, y: 10 }}
                     whileInView={{ opacity: 1, y: 0 }}
-                    viewport={VIEWPORT_ONCE}
-                    transition={{ duration: 0.4, delay: 0.15 + idx * 0.06, ease: EASE_OUT }}
+                    viewport={VIEWPORT_CARD}
+                    transition={{ duration: 0.4, delay: 0.15 + idx * 0.06, ease: 'easeOut' }}
                     className="rounded-2xl border border-border bg-background/60 p-2.5 sm:p-3 transition-colors hover:border-primary/50"
                   >
                     <Icon className="mx-auto h-4 w-4 text-primary" />
