@@ -20,11 +20,12 @@ export const HERO_CONTENT = {
 } as const;
 
 export const ABOUT_CONTENT = {
-  name: 'Aathipriyan R.',
-  heading: "Hi, I'm Aathipriyan",
-  text: "I'm Aathipriyan R., a 3rd-year B.Tech Information Technology student at S.A. Engineering College. I focus on building responsive web applications and creating clean, user-friendly digital experiences.",
+  name: 'Aathipriyan R',
+  heading: 'About Me',
+  text: "I'm Aathipriyan R, a Full Stack Developer passionate about building modern web applications and creating clean, user-friendly digital experiences. I enjoy turning ideas into functional and responsive solutions.",
   degreeLabel: 'B.Tech IT',
-  yearLabel: '3rd Year',
-  focusLabel: 'Full Stack Web',
+  yearLabel: 'Pre-Final Year',
+  roleLabel: 'Full Stack Developer',
+  focusLabel: 'Web Application Development',
   stack: ['React', 'Next.js', 'Supabase'] as const,
 } as const;

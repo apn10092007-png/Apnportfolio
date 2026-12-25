@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import { motion, useInView } from 'framer-motion';
-import { Code2, GraduationCap, Layers, Sparkles } from 'lucide-react';
+import { Code2, Layers, Palette } from 'lucide-react';
 import { ABOUT_CONTENT } from '@/data/staticContent';
 import { VIEWPORT_CARD, VIEWPORT_ONCE, VIEWPORT_REPLAY } from '@/lib/motion';
 
@@ -48,10 +48,11 @@ export function About({
   const metricsRef = useRef<HTMLDivElement>(null);
   const metricsInView = useInView(metricsRef, VIEWPORT_ONCE);
 
-  const metrics: Array<{ label: string; count?: number; text?: string }> = [
+  const metrics: Array<{ label: string; count?: number; suffix?: string; text?: string }> = [
     {
       count: publishedProjectsCount,
-      label: 'Deployed Web Applications',
+      suffix: '+',
+      label: 'Developed Applications',
     },
     {
       text: ABOUT_CONTENT.yearLabel,
@@ -59,7 +60,7 @@ export function About({
     },
     {
       count: publishedServicesCount,
-      label: 'Development Services',
+      label: 'Core Services',
     },
   ];
 
@@ -78,17 +79,6 @@ export function About({
           className="order-2 lg:order-1 flex flex-col justify-center gap-6 md:gap-8"
         >
           <div>
-            <motion.span
-              initial={{ opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={VIEWPORT_REPLAY}
-              transition={{ duration: 0.45, ease: 'easeOut' }}
-              className="inline-flex items-center gap-2 rounded-full border border-border bg-card px-4 py-1.5 font-mono text-xs uppercase tracking-wider text-primary mb-4"
-            >
-              <Sparkles className="h-3.5 w-3.5" />
-              About Me
-            </motion.span>
-
             <motion.h2
               initial={{ opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
@@ -124,7 +114,10 @@ export function About({
               >
                 <p className="text-2xl font-black text-foreground tabular-nums">
                   {typeof metric.count === 'number' ? (
-                    <AnimatedCount target={metric.count} inView={metricsInView} />
+                    <>
+                      <AnimatedCount target={metric.count} inView={metricsInView} />
+                      {metric.suffix}
+                    </>
                   ) : (
                     metric.text
                   )}
@@ -172,7 +165,7 @@ export function About({
                 name: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.name}"</span>,
               </p>
               <p className="pl-4 text-foreground/90">
-                degree: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.degreeLabel}"</span>,
+                role: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.roleLabel}"</span>,
               </p>
               <p className="pl-4 text-foreground/90">
                 focus: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.focusLabel}"</span>,
@@ -192,9 +185,9 @@ export function About({
 
             <div className="relative mt-5 sm:mt-6 grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
               {[
-                { icon: Code2, label: 'Frontend' },
-                { icon: Layers, label: 'Full Stack' },
-                { icon: GraduationCap, label: 'B.Tech IT' },
+                { icon: Code2, label: 'Frontend Development' },
+                { icon: Layers, label: 'Full Stack Development' },
+                { icon: Palette, label: 'UI/UX Design' },
               ].map((item, idx) => {
                 const Icon = item.icon;
                 return (
