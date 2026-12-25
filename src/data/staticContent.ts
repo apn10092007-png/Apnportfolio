@@ -6,7 +6,7 @@ import profilePortrait from '@/assets/profile.jpeg';
  */
 
 export const HERO_CONTENT = {
-  name: 'Aathipriyan R.',
+  name: 'Aathipriyan R',
   role: 'Full Stack Developer | Freelance Web Developer',
   heroLine1: 'FULL STACK',
   heroLine2: 'DEVELOPER',
