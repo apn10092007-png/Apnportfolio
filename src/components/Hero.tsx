@@ -3,11 +3,6 @@ import { Link, useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Mail } from 'lucide-react';
 import { HERO_CONTENT } from '@/data/staticContent';
-import { HeroPortraitPlaceholder } from './PlaceholderMedia';
-
-interface HeroProps {
-  heroImageUrl: string | null;
-}
 
 interface ParticleConfig {
   top: string;
@@ -29,7 +24,7 @@ function createSeededRandom(seed: number) {
   };
 }
 
-export function Hero({ heroImageUrl }: HeroProps) {
+export function Hero() {
   const navigate = useNavigate();
 
   const particles = useMemo<ParticleConfig[]>(() => {
@@ -151,18 +146,16 @@ export function Hero({ heroImageUrl }: HeroProps) {
             }}
             className="relative mt-6 md:mt-0 md:absolute md:top-[clamp(48px,7vw,105px)] z-30 h-[230px] w-[200px] sm:h-[260px] sm:w-[225px] md:h-[clamp(260px,24vw,340px)] md:w-[clamp(220px,21vw,295px)] will-change-transform"
           >
-            {heroImageUrl ? (
-              <div className="relative h-full w-full overflow-hidden rounded-[32px] border border-border bg-card shadow-lg">
-                <img
-                  src={heroImageUrl}
-                  alt={HERO_CONTENT.name}
-                  className="h-full w-full object-cover object-top"
-                />
-                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/60 to-transparent" />
-              </div>
-            ) : (
-              <HeroPortraitPlaceholder name={HERO_CONTENT.name} />
-            )}
+            <div className="relative h-full w-full overflow-hidden rounded-[32px] border border-border bg-card shadow-lg">
+              <img
+                src={HERO_CONTENT.profileImageUrl}
+                alt={HERO_CONTENT.name}
+                loading="eager"
+                decoding="async"
+                className="h-full w-full object-cover object-top"
+              />
+              <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/60 to-transparent" />
+            </div>
           </motion.div>
         </div>
 

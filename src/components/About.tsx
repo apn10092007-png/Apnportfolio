@@ -5,7 +5,6 @@ import { ABOUT_CONTENT } from '@/data/staticContent';
 import { EASE_OUT, VIEWPORT_ONCE, VIEWPORT_REPLAY } from '@/lib/motion';
 
 interface AboutProps {
-  aboutImageUrl: string | null;
   publishedProjectsCount: number;
   publishedServicesCount: number;
 }
@@ -43,7 +42,6 @@ function AnimatedCount({ target, inView }: { target: number; inView: boolean }) 
 }
 
 export function About({
-  aboutImageUrl,
   publishedProjectsCount,
   publishedServicesCount,
 }: AboutProps) {
@@ -156,51 +154,41 @@ export function About({
               className="pointer-events-none absolute -top-16 -right-16 h-40 w-40 rounded-full bg-skyaccent/10 blur-3xl will-change-transform"
             />
 
-            {aboutImageUrl ? (
-              <div className="relative aspect-[4/3] w-full overflow-hidden rounded-2xl border border-border">
-                <img
-                  src={aboutImageUrl}
-                  alt={ABOUT_CONTENT.name}
-                  className="h-full w-full object-cover"
-                />
+            <motion.div
+              animate={{ y: [0, -6, 0] }}
+              transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
+              className="relative overflow-x-auto rounded-2xl border border-border/80 bg-background/80 p-4 sm:p-5 font-mono text-[11px] sm:text-xs md:text-sm space-y-2 will-change-transform"
+            >
+              <div className="flex items-center gap-1.5 pb-2 border-b border-border/60">
+                <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
+                <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
+                <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/20" />
+                <span className="ml-2 text-[10px] text-muted-foreground">developer.ts</span>
               </div>
-            ) : (
-              <motion.div
-                animate={{ y: [0, -6, 0] }}
-                transition={{ duration: 4.5, repeat: Infinity, ease: 'easeInOut' }}
-                className="relative overflow-x-auto rounded-2xl border border-border/80 bg-background/80 p-4 sm:p-5 font-mono text-[11px] sm:text-xs md:text-sm space-y-2 will-change-transform"
-              >
-                <div className="flex items-center gap-1.5 pb-2 border-b border-border/60">
-                  <span className="h-2.5 w-2.5 rounded-full bg-primary/80" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/30" />
-                  <span className="h-2.5 w-2.5 rounded-full bg-muted-foreground/20" />
-                  <span className="ml-2 text-[10px] text-muted-foreground">developer.ts</span>
-                </div>
-                <p className="text-muted-foreground">
-                  <span className="text-primary dark:text-skyaccent">const</span> developer = {'{'}
-                </p>
-                <p className="pl-4 text-foreground/90">
-                  name: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.name}"</span>,
-                </p>
-                <p className="pl-4 text-foreground/90">
-                  degree: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.degreeLabel}"</span>,
-                </p>
-                <p className="pl-4 text-foreground/90">
-                  focus: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.focusLabel}"</span>,
-                </p>
-                <p className="pl-4 text-foreground/90">
-                  stack: [
-                  {ABOUT_CONTENT.stack.map((tech, idx) => (
-                    <span key={tech}>
-                      <span className="text-primary dark:text-skyaccent">"{tech}"</span>
-                      {idx < ABOUT_CONTENT.stack.length - 1 ? ', ' : ''}
-                    </span>
-                  ))}
-                  ]
-                </p>
-                <p className="text-muted-foreground">{'};'}</p>
-              </motion.div>
-            )}
+              <p className="text-muted-foreground">
+                <span className="text-primary dark:text-skyaccent">const</span> developer = {'{'}
+              </p>
+              <p className="pl-4 text-foreground/90">
+                name: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.name}"</span>,
+              </p>
+              <p className="pl-4 text-foreground/90">
+                degree: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.degreeLabel}"</span>,
+              </p>
+              <p className="pl-4 text-foreground/90">
+                focus: <span className="text-primary dark:text-skyaccent">"{ABOUT_CONTENT.focusLabel}"</span>,
+              </p>
+              <p className="pl-4 text-foreground/90">
+                stack: [
+                {ABOUT_CONTENT.stack.map((tech, idx) => (
+                  <span key={tech}>
+                    <span className="text-primary dark:text-skyaccent">"{tech}"</span>
+                    {idx < ABOUT_CONTENT.stack.length - 1 ? ', ' : ''}
+                  </span>
+                ))}
+                ]
+              </p>
+              <p className="text-muted-foreground">{'};'}</p>
+            </motion.div>
 
             <div className="relative mt-5 sm:mt-6 grid grid-cols-3 gap-2 sm:gap-2.5 text-center">
               {[

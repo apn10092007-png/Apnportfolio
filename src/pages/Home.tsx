@@ -20,13 +20,12 @@ export function Home() {
     <div className="min-h-screen bg-background text-foreground">
       <Navbar />
       <main>
-        <Hero heroImageUrl={data.profile.hero_image_url} />
+        <Hero />
         <ToolsMarquee skills={data.skills} />
         <FeaturedProjects projects={data.projects} ownerName={data.profile.name} />
         <LatestWork projects={data.projects} />
         <ServicesStack services={data.services} />
         <About
-          aboutImageUrl={data.profile.about_image_url}
           publishedProjectsCount={publishedProjectsCount}
           publishedServicesCount={publishedServicesCount}
         />

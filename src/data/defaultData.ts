@@ -17,7 +17,7 @@ export const DEFAULT_PROFILE: Profile = {
   hero_line_1: HERO_CONTENT.heroLine1,
   hero_line_2: HERO_CONTENT.heroLine2,
   introduction: HERO_CONTENT.introduction,
-  hero_image_url: null,
+  hero_image_url: HERO_CONTENT.profileImageUrl,
   about_heading: ABOUT_CONTENT.heading,
   about_text: ABOUT_CONTENT.text,
   about_image_url: null,

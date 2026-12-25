@@ -13,10 +13,8 @@ import {
   Lock,
   LogOut,
   Settings,
-  UserCheck,
 } from 'lucide-react';
 import { toast } from 'sonner';
-import { HeroPanel } from '@/components/admin/HeroPanel';
 import { ProjectsPanel } from '@/components/admin/ProjectsPanel';
 import { ServicesPanel } from '@/components/admin/ServicesPanel';
 import { SettingsPanel } from '@/components/admin/SettingsPanel';
@@ -24,15 +22,11 @@ import { SkillsPanel } from '@/components/admin/SkillsPanel';
 import { TimelinePanel } from '@/components/admin/TimelinePanel';
 import { useAuth } from '@/context/AuthContext';
 import { usePortfolio } from '@/context/PortfolioContext';
-import {
-  DEFAULT_PROFILE,
-  DEFAULT_SETTINGS,
-} from '@/data/defaultData';
+import { DEFAULT_SETTINGS } from '@/data/defaultData';
 import { adminFetchAll } from '@/lib/api';
 import type {
   Education,
   Experience,
-  Profile,
   Project,
   Service,
   SiteSettings,
@@ -41,7 +35,6 @@ import type {
 
 type AdminTab =
   | 'overview'
-  | 'hero'
   | 'projects'
   | 'skills'
   | 'services'
@@ -50,7 +43,6 @@ type AdminTab =
 
 const TABS: { id: AdminTab; label: string; icon: typeof LayoutDashboard }[] = [
   { id: 'overview', label: 'Overview', icon: LayoutDashboard },
-  { id: 'hero', label: 'Profile Images', icon: UserCheck },
   { id: 'projects', label: 'Projects', icon: FolderKanban },
   { id: 'skills', label: 'Skills', icon: Cpu },
   { id: 'services', label: 'Services', icon: Briefcase },
@@ -68,7 +60,6 @@ export function Admin() {
   const [signingIn, setSigningIn] = useState(false);
 
   const [dataLoading, setDataLoading] = useState(false);
-  const [profile, setProfile] = useState<Profile>(DEFAULT_PROFILE);
   const [projects, setProjects] = useState<Project[]>([]);
   const [skills, setSkills] = useState<Skill[]>([]);
   const [services, setServices] = useState<Service[]>([]);
@@ -80,7 +71,6 @@ export function Admin() {
     setDataLoading(true);
     try {
       const res = await adminFetchAll();
-      if (res.profile) setProfile(res.profile);
       setProjects(res.projects);
       setSkills(res.skills);
       setServices(res.services);
@@ -345,16 +335,6 @@ export function Admin() {
                   </div>
                 </div>
               </div>
-            )}
-
-            {tab === 'hero' && (
-              <HeroPanel
-                profile={profile}
-                onSaved={(next) => {
-                  setProfile(next);
-                  void refreshPublic();
-                }}
-              />
             )}
 
             {tab === 'projects' && (
