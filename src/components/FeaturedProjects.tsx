@@ -133,7 +133,7 @@ export function FeaturedProjects({ projects, ownerName }: FeaturedProjectsProps)
                   <img
                     src={project.thumbnail_url}
                     alt={project.title}
-                    className="absolute inset-0 h-full w-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-105"
+                    className="absolute inset-0 h-full w-full bg-secondary/40 object-contain object-top transition-[transform,opacity] duration-500 group-hover:scale-[1.02]"
                   />
                 ) : (
                   <div className="absolute inset-0 h-full w-full transition-transform duration-500 group-hover:scale-105">

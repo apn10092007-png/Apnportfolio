@@ -61,7 +61,7 @@ export function ImageUploader({
         className={`relative overflow-hidden rounded-2xl border border-dashed border-border bg-background/60 ${aspectClass} flex items-center justify-center`}
       >
         {value ? (
-          <img src={value} alt={label} className="h-full w-full object-cover" />
+          <img src={value} alt={label} className="h-full w-full object-contain object-center" />
         ) : (
           <div className="flex flex-col items-center gap-2 text-muted-foreground p-4 text-center">
             <ImageIcon className="h-8 w-8 opacity-60" />

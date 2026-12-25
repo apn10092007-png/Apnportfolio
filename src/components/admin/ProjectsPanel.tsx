@@ -433,7 +433,7 @@ export function ProjectsPanel({ projects, onChange }: ProjectsPanelProps) {
                   <img
                     src={project.thumbnail_url}
                     alt={project.title}
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-contain object-center"
                   />
                 ) : (
                   'No img'

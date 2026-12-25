@@ -110,14 +110,14 @@ function MobileLatestWorkCarousel({ projects }: MobileLatestWorkCarouselProps) {
             >
               <article className="group flex h-full w-full flex-col overflow-hidden rounded-[18px] border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary hover:shadow-xl">
                 {/* Thumbnail */}
-                <div className="relative aspect-[10/8] w-full overflow-hidden border-b border-border/60">
+                <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/60 bg-secondary/40">
                   {project.thumbnail_url ? (
                     <img
                       src={project.thumbnail_url}
                       alt={project.title}
                       loading="lazy"
                       decoding="async"
-                      className="h-full w-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-105"
+                      className="h-full w-full object-contain object-center transition-[transform,opacity] duration-500 group-hover:scale-[1.02]"
                     />
                   ) : (
                     <div className="h-full w-full transition-transform duration-500 group-hover:scale-105">
@@ -248,12 +248,12 @@ export function LatestWork({ projects }: LatestWorkProps) {
               className="group w-full flex flex-col overflow-hidden rounded-[18px] md:rounded-[28px] border border-border bg-card shadow-sm transition-all duration-300 hover:border-primary hover:shadow-xl"
             >
               {/* Thumbnail */}
-              <div className="relative aspect-[10/8] md:aspect-[16/10] w-full overflow-hidden border-b border-border/60">
+              <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/60 bg-secondary/40">
                 {project.thumbnail_url ? (
                   <img
                     src={project.thumbnail_url}
                     alt={project.title}
-                    className="h-full w-full object-cover transition-[transform,opacity] duration-500 group-hover:scale-105"
+                    className="h-full w-full object-contain object-center transition-[transform,opacity] duration-500 group-hover:scale-[1.02]"
                   />
                 ) : (
                   <div className="h-full w-full transition-transform duration-500 group-hover:scale-105">

@@ -136,12 +136,12 @@ export function Work() {
                   whileHover={{ y: -4, transition: { duration: 0.2, ease: 'easeOut' } }}
                   className="group flex flex-col overflow-hidden rounded-[22px] sm:rounded-[28px] border border-border bg-card transition-all duration-300 hover:border-primary-hover/70 hover:shadow-xl"
                 >
-                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/60">
+                  <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-border/60 bg-secondary/40">
                     {project.thumbnail_url ? (
                       <img
                         src={project.thumbnail_url}
                         alt={project.title}
-                        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                        className="h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     ) : (
                       <ProjectPlaceholder
