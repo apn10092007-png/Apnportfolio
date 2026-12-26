@@ -103,7 +103,7 @@ export function Work() {
             <HeadingReveal
               as="h1"
               heading="My Work"
-              subtitle="Client and personal web applications designed, built, and deployed by Aathipriyan R."
+              subtitle="Explore my full stack developer portfolio — client and personal web applications built with React.js, Next.js, and Supabase."
               headingClassName="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground"
               subtitleClassName="mt-3 max-w-xl text-sm sm:text-base text-muted-foreground"
             />
