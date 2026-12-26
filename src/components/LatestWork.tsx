@@ -114,7 +114,7 @@ function MobileLatestWorkCarousel({ projects }: MobileLatestWorkCarouselProps) {
                   {project.thumbnail_url ? (
                     <img
                       src={project.thumbnail_url}
-                      alt={project.title}
+                      alt={`${project.title} – ${project.category} by Aathipriyan R`}
                       loading="lazy"
                       decoding="async"
                       className="h-full w-full object-contain object-center transition-[transform,opacity] duration-500 group-hover:scale-[1.02]"
@@ -252,7 +252,9 @@ export function LatestWork({ projects }: LatestWorkProps) {
                 {project.thumbnail_url ? (
                   <img
                     src={project.thumbnail_url}
-                    alt={project.title}
+                    alt={`${project.title} – ${project.category} by Aathipriyan R`}
+                    loading="lazy"
+                    decoding="async"
                     className="h-full w-full object-contain object-center transition-[transform,opacity] duration-500 group-hover:scale-[1.02]"
                   />
                 ) : (

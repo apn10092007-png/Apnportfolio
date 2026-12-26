@@ -136,7 +136,7 @@ function SkillGroup({ heading, skills, variant, delayOffset = 0 }: SkillGroupPro
         transition={{ duration: 0.5, delay: delayOffset }}
         className="flex flex-col items-start gap-3 mb-6"
       >
-        <h3 className="text-2xl md:text-3xl font-bold text-foreground">{heading}</h3>
+        <h2 className="text-2xl md:text-3xl font-bold text-foreground">{heading}</h2>
       </motion.div>
 
       <div className="flex flex-wrap gap-2.5 sm:gap-3">

@@ -103,7 +103,7 @@ export function Work() {
             <HeadingReveal
               as="h1"
               heading="My Work"
-              subtitle="All published client and personal web applications — fetched dynamically from Supabase."
+              subtitle="Client and personal web applications designed, built, and deployed by Aathipriyan R."
               headingClassName="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight text-foreground"
               subtitleClassName="mt-3 max-w-xl text-sm sm:text-base text-muted-foreground"
             />
@@ -187,7 +187,9 @@ export function Work() {
                     {project.thumbnail_url ? (
                       <img
                         src={project.thumbnail_url}
-                        alt={project.title}
+                        alt={`${project.title} – ${project.category} by Aathipriyan R`}
+                        loading="lazy"
+                        decoding="async"
                         className="h-full w-full object-contain object-center transition-transform duration-500 group-hover:scale-[1.02]"
                       />
                     ) : (

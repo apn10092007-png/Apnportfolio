@@ -38,7 +38,7 @@ export function Timeline({ experience, education }: TimelineProps) {
       <div className="mx-auto max-w-7xl flex flex-col md:flex-row gap-10 md:gap-16">
         {/* Experience column */}
         <div className="flex-1 min-w-0">
-          <motion.h3
+          <motion.h2
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_REPLAY}
@@ -46,7 +46,7 @@ export function Timeline({ experience, education }: TimelineProps) {
             className="text-2xl md:text-3xl font-bold text-foreground mb-6 sm:mb-8"
           >
             Experience
-          </motion.h3>
+          </motion.h2>
 
           <div className="relative pl-6 sm:pl-8">
             {/* Base line */}
@@ -101,7 +101,7 @@ export function Timeline({ experience, education }: TimelineProps) {
 
         {/* Education column */}
         <div className="flex-1 min-w-0">
-          <motion.h3
+          <motion.h2
             initial={{ opacity: 0, y: 24 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={VIEWPORT_REPLAY}
@@ -109,7 +109,7 @@ export function Timeline({ experience, education }: TimelineProps) {
             className="text-2xl md:text-3xl font-bold text-foreground mb-6 sm:mb-8"
           >
             Education
-          </motion.h3>
+          </motion.h2>
 
           <div className="relative pl-6 sm:pl-8">
             <div className="absolute left-[5px] sm:left-[7px] top-2 bottom-2 w-[2px] bg-primary/20" />

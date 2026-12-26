@@ -132,7 +132,9 @@ export function FeaturedProjects({ projects, ownerName }: FeaturedProjectsProps)
                 {project.thumbnail_url ? (
                   <img
                     src={project.thumbnail_url}
-                    alt={project.title}
+                    alt={`${project.title} – ${project.category} by Aathipriyan R`}
+                    loading="lazy"
+                    decoding="async"
                     className="absolute inset-0 h-full w-full bg-secondary/40 object-contain object-top transition-[transform,opacity] duration-500 group-hover:scale-[1.02]"
                   />
                 ) : (

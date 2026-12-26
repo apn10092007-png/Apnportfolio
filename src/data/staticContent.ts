@@ -22,7 +22,7 @@ export const HERO_CONTENT = {
 export const ABOUT_CONTENT = {
   name: 'Aathipriyan R',
   heading: 'About Me',
-  text: "I'm Aathipriyan R, a Full Stack Developer passionate about building modern web applications and creating clean, user-friendly digital experiences. I enjoy turning ideas into functional and responsive solutions.",
+  text: "I'm Aathipriyan R, a Full Stack Developer and Freelance Web Developer passionate about building modern web applications and creating clean, user-friendly digital experiences. I enjoy turning ideas into functional and responsive solutions.",
   degreeLabel: 'B.Tech IT',
   yearLabel: 'Pre-Final Year',
   roleLabel: 'Full Stack Developer',

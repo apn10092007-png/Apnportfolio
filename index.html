@@ -50,17 +50,14 @@
       rel="stylesheet"
     />
 
-<!-- Favicon -->
-<link rel="icon" href="/favicon.ico" sizes="any" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.ico" sizes="any" />
+    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png" />
 
-<!-- Apple Touch Icon -->
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-
-<!-- Theme Color -->
-<meta name="theme-color" content="#050B1A" />
-
+    <!-- Apple Touch Icon -->
+    <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 
     <!-- Theme Initialization -->
     <script>
@@ -77,23 +74,58 @@
         }
       })();
     </script>
-    <!-- Structured Data (Schema.org Person) -->
+    <!-- Structured Data (Schema.org Person & WebSite) -->
     <script type="application/ld+json">
       {
         "@context": "https://schema.org",
-        "@type": "Person",
-        "name": "Aathipriyan R",
-        "url": "https://www.aathipriyan.in/",
-        "jobTitle": "Full Stack Developer",
-        "description": "Full Stack Developer and Freelance Web Developer building modern, responsive web applications.",
-        "knowsAbout": [
-          "React.js",
-          "Next.js",
-          "JavaScript",
-          "TypeScript",
-          "UI/UX Design",
-          "Frontend Development",
-          "Backend Development"
+        "@graph": [
+          {
+            "@type": "Person",
+            "@id": "https://www.aathipriyan.in/#person",
+            "name": "Aathipriyan R",
+            "alternateName": ["Aathipriyan", "Aathipriyan R."],
+            "url": "https://www.aathipriyan.in/",
+            "jobTitle": "Full Stack Developer",
+            "description": "Full Stack Developer and Freelance Web Developer building modern, responsive web applications.",
+            "alumniOf": {
+              "@type": "CollegeOrUniversity",
+              "name": "S.A. Engineering College"
+            },
+            "sameAs": [
+              "https://www.linkedin.com/in/aathipriyan-r-34722138a/"
+            ],
+            "knowsAbout": [
+              "React.js",
+              "Next.js",
+              "JavaScript",
+              "TypeScript",
+              "HTML",
+              "CSS",
+              "Tailwind CSS",
+              "Supabase",
+              "SQL",
+              "Python",
+              "Java",
+              "Vite",
+              "Figma",
+              "Git",
+              "GitHub",
+              "Vercel",
+              "UI/UX Design",
+              "Frontend Development",
+              "Backend Development"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://www.aathipriyan.in/#website",
+            "name": "Aathipriyan R",
+            "alternateName": "Aathipriyan",
+            "url": "https://www.aathipriyan.in/",
+            "publisher": {
+              "@id": "https://www.aathipriyan.in/#person"
+            }
+          }
         ]
       }
     </script>

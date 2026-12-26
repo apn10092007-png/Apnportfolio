@@ -178,9 +178,10 @@ export function Hero() {
               <div className="relative h-full w-full overflow-hidden rounded-[32px] border border-border md:border-primary/35 md:ring-1 md:ring-skyaccent/20 bg-card shadow-lg">
                 <img
                   src={HERO_CONTENT.profileImageUrl}
-                  alt={HERO_CONTENT.name}
+                  alt={`${HERO_CONTENT.name} – Full Stack Developer and Freelance Web Developer`}
                   loading="eager"
                   decoding="async"
+                  fetchPriority="high"
                   className="h-full w-full object-cover object-top"
                 />
                 <div className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-background/60 to-transparent" />
