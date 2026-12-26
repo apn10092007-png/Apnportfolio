@@ -54,6 +54,33 @@ export function Admin() {
   const { user, isAdmin, loading: authLoading, configured, signIn, signOut } = useAuth();
   const { refresh: refreshPublic } = usePortfolio();
 
+  // Prevent search engines from indexing /admin (restores previous head tags on unmount)
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'Admin | Aathipriyan R';
+
+    let robotsTag = document.querySelector<HTMLMetaElement>('meta[name="robots"]');
+    const createdRobots = !robotsTag;
+    const prevRobots = robotsTag?.getAttribute('content') ?? null;
+    if (!robotsTag) {
+      robotsTag = document.createElement('meta');
+      robotsTag.setAttribute('name', 'robots');
+      document.head.appendChild(robotsTag);
+    }
+    robotsTag.setAttribute('content', 'noindex, nofollow');
+
+    return () => {
+      document.title = prevTitle;
+      if (createdRobots) {
+        robotsTag?.remove();
+      } else if (prevRobots !== null) {
+        robotsTag?.setAttribute('content', prevRobots);
+      } else {
+        robotsTag?.removeAttribute('content');
+      }
+    };
+  }, []);
+
   const [tab, setTab] = useState<AdminTab>('overview');
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');

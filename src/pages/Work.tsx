@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import { ArrowLeft, ArrowUpRight, Search } from 'lucide-react';
@@ -11,6 +11,53 @@ import { HeadingReveal } from '@/components/TextReveal';
 
 export function Work() {
   const { data, loading } = usePortfolio();
+
+  // Route-specific SEO metadata for /work (restores previous head tags on unmount)
+  useEffect(() => {
+    const prevTitle = document.title;
+    document.title = 'Projects & Work | Aathipriyan R – Full Stack Developer';
+
+    let descTag = document.querySelector<HTMLMetaElement>('meta[name="description"]');
+    const createdDesc = !descTag;
+    const prevDesc = descTag?.getAttribute('content') ?? null;
+    if (!descTag) {
+      descTag = document.createElement('meta');
+      descTag.setAttribute('name', 'description');
+      document.head.appendChild(descTag);
+    }
+    descTag.setAttribute(
+      'content',
+      'Explore web applications designed, built, and deployed by Aathipriyan R, a Full Stack Developer and Freelance Web Developer.'
+    );
+
+    let canonicalTag = document.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    const createdCanonical = !canonicalTag;
+    const prevCanonical = canonicalTag?.getAttribute('href') ?? null;
+    if (!canonicalTag) {
+      canonicalTag = document.createElement('link');
+      canonicalTag.setAttribute('rel', 'canonical');
+      document.head.appendChild(canonicalTag);
+    }
+    canonicalTag.setAttribute('href', 'https://www.aathipriyan.in/work');
+
+    return () => {
+      document.title = prevTitle;
+      if (createdDesc) {
+        descTag?.remove();
+      } else if (prevDesc !== null) {
+        descTag?.setAttribute('content', prevDesc);
+      } else {
+        descTag?.removeAttribute('content');
+      }
+      if (createdCanonical) {
+        canonicalTag?.remove();
+      } else if (prevCanonical !== null) {
+        canonicalTag?.setAttribute('href', prevCanonical);
+      } else {
+        canonicalTag?.removeAttribute('href');
+      }
+    };
+  }, []);
   const publishedProjects = useMemo(
     () => data.projects.filter((p) => p.published),
     [data.projects]

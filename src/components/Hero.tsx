@@ -128,24 +128,24 @@ export function Hero() {
       <div className="relative z-20 mx-auto flex max-w-7xl flex-col items-center">
         {/* Stacked Display Headline + Overlapping Portrait matching reference */}
         <div className="relative flex w-full flex-col items-center leading-none text-center">
-          <motion.h1
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, ease: 'easeOut' }}
-            className="relative z-10 w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-foreground select-none break-words"
-          >
-            {HERO_CONTENT.heroLine1}
-          </motion.h1>
-
-          <motion.span
-            aria-hidden="true"
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
-            className="relative z-10 block w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-primary select-none break-words"
-          >
-            {HERO_CONTENT.heroLine2}
-          </motion.span>
+          <h1 className="relative z-10 w-full text-[clamp(30px,9.5vw,52px)] md:text-[clamp(38px,8vw,120px)] font-black uppercase leading-none tracking-[-0.02em] text-foreground select-none break-words">
+            <motion.span
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, ease: 'easeOut' }}
+              className="block w-full"
+            >
+              {HERO_CONTENT.heroLine1}
+            </motion.span>{' '}
+            <motion.span
+              initial={{ opacity: 0, y: 30 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.8, delay: 0.15, ease: 'easeOut' }}
+              className="block w-full text-primary"
+            >
+              {HERO_CONTENT.heroLine2}
+            </motion.span>
+          </h1>
 
           {/* Centered portrait: mobile layout untouched; desktop/laptop scaled & tucked below headline baseline so all letters stay readable */}
           <motion.div
