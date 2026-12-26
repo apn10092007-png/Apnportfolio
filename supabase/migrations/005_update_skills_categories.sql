@@ -4,6 +4,8 @@
 --   2. Tech Skills (16 portfolio technical skills)
 -- Keeps RLS enabled and all existing policies untouched.
 
+begin;
+
 do $$
 declare
   constraint_name text;
@@ -61,3 +63,5 @@ insert into public.skills (name, category, show_in_marquee, display_order, publi
   ('Git', 'tech', true, 28, true),
   ('GitHub', 'tech', true, 29, true),
   ('Vercel', 'tech', true, 30, true);
+
+commit;
